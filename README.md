@@ -6,21 +6,12 @@ Public enquiry website for KPMS, a property maintenance and facility-support com
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 Open `http://localhost:3000`.
 
-## Environment variables
-
-```env
-NEXT_PUBLIC_SITE_URL=https://www.kanpowers.com
-NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
-```
-
-- `NEXT_PUBLIC_SITE_URL` supplies canonical, sitemap and social metadata URLs.
-- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` enables the quote form. Create a free access key at [Web3Forms](https://web3forms.com/). Without it, the form displays WhatsApp, phone and email fallbacks rather than silently failing.
+The site requires no environment variables or third-party API keys. Quote-form details are converted into a prefilled WhatsApp message for the customer to review and send.
 
 ## Editing content
 
@@ -39,7 +30,7 @@ The site uses a system font stack, so production builds do not require Google Fo
 
 ## Deployment
 
-Deploy as a standard Next.js 16 App Router project. Add both environment variables in the deployment platform and replace the canonical URL if the production domain differs.
+Deploy as a standard Next.js 16 App Router project. The canonical production URL is defined in `src/lib/site.ts`; update it there if the deployment domain changes.
 
 ## Photography
 

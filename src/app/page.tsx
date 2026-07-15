@@ -34,6 +34,7 @@ import {
   strengths,
   whatsappHref,
 } from "@/data/company";
+import { siteConfig } from "@/lib/site";
 
 const serviceIcons = [Building2, Zap, Droplets, Gauge, Fan, PaintRoller];
 const industryIcons = [Building2, HeartPulse, Landmark, Hotel, School, Sparkles, ShoppingBag, Building2];
@@ -43,11 +44,15 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     name: company.name,
+    "@id": `${siteConfig.url}/#business`,
+    url: siteConfig.url,
     description: company.description,
     email: company.email,
     telephone: company.primaryPhone,
     areaServed: { "@type": "AdministrativeArea", name: "Akwa Ibom State, Nigeria" },
     address: { "@type": "PostalAddress", addressRegion: "Akwa Ibom State", addressCountry: "NG" },
+    image: `${siteConfig.url}/opengraph-image`,
+    logo: `${siteConfig.url}/icon.svg`,
     sameAs: [company.instagramUrl],
     contactPoint: company.phones.map((phone) => ({
       "@type": "ContactPoint",

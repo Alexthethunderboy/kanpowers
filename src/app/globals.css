@@ -151,11 +151,8 @@ h3 { font-size:21px; }
 .radio-row { margin-top:9px; display:flex; flex-wrap:wrap; gap:9px; }
 .radio-row label { min-height:42px; padding:9px 12px; display:flex; align-items:center; gap:7px; background:var(--paper); border:1px solid var(--line); border-radius:7px; cursor:pointer; }
 .consent { display:flex; align-items:start; gap:10px; line-height:1.5; }.consent input { flex:0 0 auto; margin-top:3px; width:18px; height:18px; accent-color:var(--amber-dark); }
-.botcheck { position:absolute; opacity:0; pointer-events:none; }
 .submit-button { width:100%; border:0; }.submit-button:disabled { opacity:.65; cursor:wait; transform:none; }
 .form-disclaimer { margin:0; color:var(--muted); text-align:center; font-size:11px; }
-.form-message { padding:14px; display:flex; gap:10px; align-items:start; border-radius:8px; font-size:13px; }.form-message svg { flex:0 0 auto; width:20px; }.form-message p { margin:0; }.form-message a { font-weight:800; text-decoration:underline; }.form-message.success { background:#e5f0e9; color:#28513b; }.form-message.error { background:#f8e9df; color:#7a321e; }
-.spin { animation:spin 1s linear infinite; } @keyframes spin { to { transform:rotate(360deg); } }
 .site-footer { padding:75px 0 82px; background:#171a17; color:var(--white); }
 .footer-grid { display:grid; grid-template-columns:1.25fr .6fr .9fr .95fr; gap:50px; }
 .footer-wordmark .wordmark small { color:#91978f; }.footer-grid>div:first-child>p { max-width:270px; margin-top:22px; color:#aeb3ad; font-size:14px; }

@@ -1,18 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kanpowers.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: { default: "Kan Powers Maintenance Services | Akwa Ibom", template: "%s | Kan Powers" },
-  description: "Reliable property maintenance, repairs, preventive servicing and facility support in Akwa Ibom State, Nigeria.",
-  applicationName: "Kan Powers Maintenance Services",
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.title, template: "%s | Kan Powers" },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "Property maintenance and facility services",
   alternates: { canonical: "/" },
   keywords: ["property maintenance Akwa Ibom", "facility maintenance Nigeria", "electrical repairs", "plumbing services", "generator maintenance", "air conditioning maintenance"],
-  openGraph: { type: "website", locale: "en_NG", url: "/", siteName: "Kan Powers Maintenance Services", title: "Reliable property maintenance in Akwa Ibom", description: "Repairs, preventive maintenance and facility support for estates, organisations and commercial properties.", images: [{ url: "/images/kpms-electrical-maintenance-v2.png", width: 942, height: 1675, alt: "Nigerian electrical maintenance technician at work" }] },
-  twitter: { card: "summary_large_image", title: "Kan Powers Maintenance Services", description: "Reliable maintenance. Professional service. Lasting results.", images: ["/images/kpms-electrical-maintenance-v2.png"] },
-  icons: { icon: "/icon.svg" },
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  openGraph: { type: "website", locale: siteConfig.locale, url: "/", siteName: siteConfig.name, title: "Reliable property maintenance in Akwa Ibom", description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: "Reliable property maintenance in Akwa Ibom", description: siteConfig.description },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: [{ url: "/apple-icon" }] },
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#20231f" };
