@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "Kan Powers Maintenance Services", short_name: "KPMS", description: "Reliable property maintenance and facility support in Akwa Ibom.", start_url: "/", display: "standalone", background_color: "#f7f3ea", theme_color: "#20231f", icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }] }; }
