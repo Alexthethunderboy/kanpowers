@@ -1,6 +1,6 @@
 export const company = {
   name: "Kan Powers Maintenance Services",
-  description: "Reliable property maintenance, repairs and preventive facility support in Akwa Ibom State, Nigeria.",
+  description: "Reliable property maintenance, repairs and preventive facility support across Nigeria.",
   primaryPhone: "+234 904 404 7895",
   phones: [
     { display: "+234 904 404 7895", href: "tel:+2349044047895" },
@@ -9,7 +9,7 @@ export const company = {
   email: "info@kanpowers.com",
   instagram: "KanPowersMaintenance",
   instagramUrl: "https://www.instagram.com/KanPowersMaintenance/",
-  location: "Akwa Ibom State, Nigeria",
+  location: "Serving clients across Nigeria",
 } as const;
 
 export const services = [

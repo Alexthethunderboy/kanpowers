@@ -1,6 +1,6 @@
 # Kan Powers Maintenance Services
 
-Public enquiry website for KPMS, a property maintenance and facility-support company serving Akwa Ibom State, Nigeria.
+Public enquiry website for KPMS, a property maintenance and facility-support company serving clients across Nigeria.
 
 ## Local development
 

@@ -49,8 +49,7 @@ export default function Home() {
     description: company.description,
     email: company.email,
     telephone: company.primaryPhone,
-    areaServed: { "@type": "AdministrativeArea", name: "Akwa Ibom State, Nigeria" },
-    address: { "@type": "PostalAddress", addressRegion: "Akwa Ibom State", addressCountry: "NG" },
+    areaServed: { "@type": "Country", name: "Nigeria" },
     image: `${siteConfig.url}/opengraph-image`,
     logo: `${siteConfig.url}/icon.svg`,
     sameAs: [company.instagramUrl],
@@ -89,7 +88,7 @@ export default function Home() {
         <section className="hero section-dark">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow eyebrow-light"><span /> Reliable maintenance in Akwa Ibom</p>
+              <p className="eyebrow eyebrow-light"><span /> Reliable maintenance across Nigeria</p>
               <h1>Property care that keeps life and business moving.</h1>
               <p className="hero-lede">Dependable repairs, preventive maintenance and facility support for estates, organisations and commercial properties.</p>
               <div className="hero-actions">
@@ -170,7 +169,7 @@ export default function Home() {
         <section id="contact" className="section contact-section">
           <div className="container contact-grid">
             <div className="contact-copy"><p className="eyebrow"><span /> Start a conversation</p><h2>Tell us what your property needs.</h2><p>Request an assessment or describe the maintenance issue. We will review your enquiry and contact you using your preferred method.</p>
-              <div className="contact-options"><a href={whatsappHref()} target="_blank" rel="noreferrer"><span className="contact-icon">WA</span><span><small>WhatsApp</small><strong>{company.primaryPhone}</strong></span></a>{company.phones.map((phone) => <a href={phone.href} key={phone.display}><Phone aria-hidden="true" /><span><small>Call us</small><strong>{phone.display}</strong></span></a>)}<a href={`mailto:${company.email}`}><Mail aria-hidden="true" /><span><small>Email</small><strong>{company.email}</strong></span></a><div><MapPin aria-hidden="true" /><span><small>Service location</small><strong>{company.location}</strong></span></div></div>
+              <div className="contact-options"><a href={whatsappHref()} target="_blank" rel="noreferrer"><span className="contact-icon">WA</span><span><small>WhatsApp</small><strong>{company.primaryPhone}</strong></span></a>{company.phones.map((phone) => <a href={phone.href} key={phone.display}><Phone aria-hidden="true" /><span><small>Call us</small><strong>{phone.display}</strong></span></a>)}<a href={`mailto:${company.email}`}><Mail aria-hidden="true" /><span><small>Email</small><strong>{company.email}</strong></span></a><div><MapPin aria-hidden="true" /><span><small>Service coverage</small><strong>{company.location}</strong></span></div></div>
             </div>
             <div id="quote" className="quote-panel"><div className="quote-heading"><Wrench aria-hidden="true" /><div><p className="eyebrow">Request a quote</p><h2>How can we help?</h2></div></div><QuoteForm /></div>
           </div>

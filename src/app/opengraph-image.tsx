@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kan Powers Maintenance Services — reliable property maintenance in Akwa Ibom";
+export const alt = "Kan Powers Maintenance Services — reliable property maintenance across Nigeria";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <div style={{ maxWidth: 820, display: "flex", flexDirection: "column" }}>
-          <div style={{ color: "#e8a126", fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>AKWA IBOM, NIGERIA</div>
+          <div style={{ color: "#e8a126", fontSize: 18, fontWeight: 800, letterSpacing: 3 }}>SERVING CLIENTS ACROSS NIGERIA</div>
           <div style={{ marginTop: 18, fontSize: 64, lineHeight: 1.03, fontWeight: 900, letterSpacing: -2 }}>Property care that keeps life and business moving.</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", color: "#cfd3cd", fontSize: 20 }}>
