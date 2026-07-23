@@ -55,5 +55,5 @@ export const serviceOptions = services.map((service) => service.title);
 
 export function whatsappHref(service?: string) {
   const detail = service ? ` about ${service}` : "";
-  return `https://wa.me/2349044047895?text=${encodeURIComponent(`Hello Kan Powers, I would like to make a maintenance enquiry${detail} and arrange my free first inspection.`)}`;
+  return `https://wa.me/2349044047895?text=${encodeURIComponent(`Hello Kan Powers Ventures, I would like to make a maintenance enquiry${detail} and arrange my free first inspection.`)}`;
 }

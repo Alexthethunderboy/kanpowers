@@ -65,14 +65,14 @@ export default function Home() {
   return (
     <>
       <Script
-        id="kpms-structured-data"
+        id="kan-powers-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       <header className="site-header">
         <div className="container header-inner">
-          <a className="wordmark" href="#top" aria-label="Kan Powers home">
+          <a className="wordmark" href="#top" aria-label="Kan Powers Ventures home">
             <Image className="brand-icon" src="/brand/kan-powers-ventures-icon-web.png" alt="" width={44} height={34} priority />
             <Image className="brand-wordmark" src="/brand/kan-powers-ventures-wordmark-web.png" alt="" width={185} height={34} priority />
           </a>
@@ -116,7 +116,7 @@ export default function Home() {
               <h2>Maintenance is more than repair. It is how you preserve value.</h2>
             </div>
             <div className="about-copy">
-              <p>Kan Powers Maintenance Services provides practical, cost-conscious maintenance and facility support for residential, commercial and institutional properties.</p>
+              <p>Kan Powers Ventures provides practical, cost-conscious maintenance and facility support for residential, commercial and institutional properties.</p>
               <p>We help clients keep buildings safe, functional and dependable through responsive repairs and planned preventive care.</p>
               <div className="hse-note"><HardHat aria-hidden="true" /><p><strong>Health, safety &amp; environment</strong> We prioritise safe working practices, responsible risk management and respect for every property.</p></div>
             </div>
@@ -125,11 +125,11 @@ export default function Home() {
 
         <section id="services" className="section section-warm">
           <div className="container">
-            <div className="section-heading split-heading"><div><p className="eyebrow"><span /> What we maintain</p><h2>One reliable team for the work your property needs.</h2></div><p>From everyday faults to planned servicing, KPMS coordinates the right support and keeps you informed from assessment to follow-up.</p></div>
+            <div className="section-heading split-heading"><div><p className="eyebrow"><span /> What we maintain</p><h2>One reliable team for the work your property needs.</h2></div><p>From everyday faults to planned servicing, Kan Powers Ventures coordinates the right support and keeps you informed from assessment to follow-up.</p></div>
             <div className="service-grid">
               {services.map((service, index) => {
                 const Icon = serviceIcons[index];
-                return <article className="service-card" key={service.title}><div className="service-icon"><Icon aria-hidden="true" /></div><p className="card-number">0{index + 1}</p><h3>{service.title}</h3><p>{service.description}</p><ul>{service.items.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}</ul><a href={whatsappHref(service.title)} target="_blank" rel="noreferrer" aria-label={`Ask KPMS about ${service.title} on WhatsApp`}>Ask about this service <ArrowRight aria-hidden="true" /></a></article>;
+                return <article className="service-card" key={service.title}><div className="service-icon"><Icon aria-hidden="true" /></div><p className="card-number">0{index + 1}</p><h3>{service.title}</h3><p>{service.description}</p><ul>{service.items.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}</ul><a href={whatsappHref(service.title)} target="_blank" rel="noreferrer" aria-label={`Ask Kan Powers Ventures about ${service.title} on WhatsApp`}>Ask about this service <ArrowRight aria-hidden="true" /></a></article>;
               })}
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function Home() {
 
         <section id="reporting" className="section reporting-section">
           <div className="container reporting-shell">
-            <div className="reporting-header"><div><p className="eyebrow eyebrow-light"><span /> Illustrative reporting preview</p><h2>Sample estate maintenance reporting</h2></div><p>This example shows how KPMS can organise maintenance activity into a clear management view. Figures are illustrative and are not live client data.</p></div>
+            <div className="reporting-header"><div><p className="eyebrow eyebrow-light"><span /> Illustrative reporting preview</p><h2>Sample estate maintenance reporting</h2></div><p>This example shows how Kan Powers Ventures can organise maintenance activity into a clear management view. Figures are illustrative and are not live client data.</p></div>
             <div className="metrics-grid">{reportingMetrics.map((metric) => <article key={metric.label}><div><span>{metric.value}%</span><small>{metric.status}</small></div><p>{metric.label}</p><div className="metric-track"><span style={{ width: `${metric.value}%` }} /></div></article>)}</div>
             <div className="reporting-detail">
               <div><h3>Infrastructure overview</h3><ul><li><span className="status-dot good" />Streetlights <strong>Operational</strong></li><li><span className="status-dot good" />Water pumps <strong>Operational</strong></li><li><span className="status-dot attention" />Drainage system <strong>Attention</strong></li><li><span className="status-dot attention" />Water treatment <strong>Service due</strong></li></ul></div>
@@ -178,7 +178,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer"><div className="container footer-grid"><div><a className="wordmark footer-wordmark" href="#top" aria-label="Kan Powers Ventures home"><Image className="brand-icon" src="/brand/kan-powers-ventures-icon-web.png" alt="" width={52} height={40} /><Image className="brand-wordmark" src="/brand/kan-powers-ventures-wordmark-web.png" alt="" width={217} height={40} /></a><p>Reliable maintenance. Professional service. Lasting results.</p></div><div><h2>Explore</h2><a href="#services">Services</a><a href="#about">About</a><a href="#industries">Industries</a><a href="#reporting">Sample reporting</a></div><div><h2>Contact</h2><a href={company.phones[0].href}>{company.phones[0].display}</a><a href={company.phones[1].href}>{company.phones[1].display}</a><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.instagramUrl} target="_blank" rel="noreferrer">@{company.instagram}</a></div><div className="footer-action"><h2>Your first inspection is free</h2><a className="button" href="#quote">Book free inspection <ArrowRight aria-hidden="true" /></a><a href={whatsappHref()} target="_blank" rel="noreferrer">Or chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Kan Powers Ventures.</p><p>{company.location}</p></div></footer>
+      <footer className="site-footer"><div className="container footer-grid"><div><a className="wordmark footer-wordmark" href="#top" aria-label="Kan Powers Ventures home"><Image className="brand-icon" src="/brand/kan-powers-ventures-icon-web.png" alt="" width={52} height={40} /><Image className="brand-wordmark" src="/brand/kan-powers-ventures-wordmark-web.png" alt="" width={217} height={40} /></a><p>Reliable maintenance. Professional service. Lasting results.</p></div><div><h2>Explore</h2><a href="#services">Services</a><a href="#about">About</a><a href="#industries">Industries</a><a href="#reporting">Sample reporting</a></div><div><h2>Contact</h2><a href={company.phones[0].href}>{company.phones[0].display}</a><a href={company.phones[1].href}>{company.phones[1].display}</a><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.instagramUrl} target="_blank" rel="noreferrer" aria-label="Kan Powers Ventures on Instagram">Instagram</a></div><div className="footer-action"><h2>Your first inspection is free</h2><a className="button" href="#quote">Book free inspection <ArrowRight aria-hidden="true" /></a><a href={whatsappHref()} target="_blank" rel="noreferrer">Or chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Kan Powers Ventures.</p><p>{company.location}</p></div></footer>
       <div className="mobile-contact-bar"><a href={company.phones[0].href}><Phone aria-hidden="true" /> Call</a><a href={whatsappHref()} target="_blank" rel="noreferrer">WhatsApp</a><a href="#quote">Free inspection</a></div>
     </>
   );

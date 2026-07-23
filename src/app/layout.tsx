@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.title, template: "%s | Kan Powers" },
+  title: { default: siteConfig.title, template: "%s | Kan Powers Ventures" },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   creator: siteConfig.name,
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   keywords: ["property maintenance Nigeria", "facility maintenance Nigeria", "electrical repairs", "plumbing services", "generator maintenance", "air conditioning maintenance"],
   formatDetection: { email: false, address: false, telephone: false },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-  openGraph: { type: "website", locale: siteConfig.locale, url: "/", siteName: siteConfig.name, title: "Reliable property maintenance across Nigeria", description: siteConfig.description },
-  twitter: { card: "summary_large_image", title: "Reliable property maintenance across Nigeria", description: siteConfig.description },
+  openGraph: { type: "website", locale: siteConfig.locale, url: "/", siteName: siteConfig.name, title: "Reliable property maintenance across Nigeria | Kan Powers Ventures", description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: "Reliable property maintenance across Nigeria | Kan Powers Ventures", description: siteConfig.description },
   icons: { icon: [{ url: "/icon.png", type: "image/png" }], apple: [{ url: "/apple-icon.png", type: "image/png" }] },
   manifest: "/manifest.webmanifest",
 };

@@ -11,7 +11,7 @@ export function QuoteForm() {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const lines = [
-      "Hello Kan Powers, I would like to arrange my free first inspection.",
+      "Hello Kan Powers Ventures, I would like to arrange my free first inspection.",
       "",
       `Name: ${data.get("name")}`,
       `Phone / WhatsApp: ${data.get("phone")}`,
@@ -33,7 +33,7 @@ export function QuoteForm() {
     <div className="form-row"><label>Property type<select name="property_type" required defaultValue=""><option value="" disabled>Select property type</option><option>Residential estate or home</option><option>Office or commercial building</option><option>Healthcare facility</option><option>Hotel or hospitality facility</option><option>School or institution</option><option>Religious centre</option><option>Other</option></select></label><label>Location<input name="location" type="text" required minLength={2} maxLength={100} placeholder="Town / area" /></label></div>
     <label>Describe the work<textarea name="message" required minLength={10} maxLength={1500} rows={5} placeholder="Tell us what needs attention, when it started and any useful details." /></label>
     <fieldset><legend>Preferred contact method</legend><div className="radio-row"><label><input type="radio" name="preferred_contact" value="WhatsApp" defaultChecked /> WhatsApp</label><label><input type="radio" name="preferred_contact" value="Phone" /> Phone</label><label><input type="radio" name="preferred_contact" value="Email" /> Email</label></div></fieldset>
-    <label className="consent"><input type="checkbox" name="consent" required /> <span>I agree that KPMS may use these details to respond to my enquiry.</span></label>
+    <label className="consent"><input type="checkbox" name="consent" required /> <span>I agree that Kan Powers Ventures may use these details to respond to my enquiry.</span></label>
     <button className="button submit-button" type="submit">Request my free inspection <ArrowUpRight aria-hidden="true" /></button>
     <p className="form-disclaimer">Your first inspection has no inspection fee. Recommended maintenance or repair work is quoted separately. Your enquiry will open in WhatsApp for you to review and send; it does not confirm a booking time.</p>
   </form>;
