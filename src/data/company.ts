@@ -1,6 +1,6 @@
 export const company = {
-  name: "Kan Powers Maintenance Services",
-  description: "Reliable property maintenance, repairs and preventive facility support across Nigeria.",
+  name: "Kan Powers Ventures",
+  description: "First property inspection free for new clients, with reliable maintenance, repairs and preventive facility support across Nigeria.",
   primaryPhone: "+234 904 404 7895",
   phones: [
     { display: "+234 904 404 7895", href: "tel:+2349044047895" },
@@ -10,6 +10,11 @@ export const company = {
   instagram: "KanPowersMaintenance",
   instagramUrl: "https://www.instagram.com/KanPowersMaintenance/",
   location: "Serving clients across Nigeria",
+} as const;
+
+export const inspectionOffer = {
+  short: "Your first inspection is free",
+  detail: "New clients pay no inspection fee for their first property visit. Any recommended work is quoted separately before it begins.",
 } as const;
 
 export const services = [
@@ -23,7 +28,7 @@ export const services = [
 
 export const processSteps = [
   { title: "Share the need", description: "Call, message or send the form with the issue, property type and location." },
-  { title: "Assessment", description: "We review the request and arrange an inspection when the work needs one." },
+  { title: "Free first inspection", description: "We review the request and, when a visit is needed, arrange your first property inspection at no charge." },
   { title: "Quote & schedule", description: "You receive the proposed scope, pricing and an agreed time for the work." },
   { title: "Service & follow-up", description: "The work is carried out, checked and communicated clearly through completion." },
 ] as const;
@@ -50,5 +55,5 @@ export const serviceOptions = services.map((service) => service.title);
 
 export function whatsappHref(service?: string) {
   const detail = service ? ` about ${service}` : "";
-  return `https://wa.me/2349044047895?text=${encodeURIComponent(`Hello Kan Powers, I would like to make a maintenance enquiry${detail}.`)}`;
+  return `https://wa.me/2349044047895?text=${encodeURIComponent(`Hello Kan Powers, I would like to make a maintenance enquiry${detail} and arrange my free first inspection.`)}`;
 }

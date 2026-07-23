@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kan Powers Maintenance Services — reliable property maintenance across Nigeria";
+export const alt = "Kan Powers Ventures — reliable property maintenance across Nigeria";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           <div style={{ width: 66, height: 66, display: "flex", alignItems: "center", justifyContent: "center", background: "#e8a126", color: "#20231f", borderRadius: "14px 4px 14px 4px", fontSize: 38, fontWeight: 900 }}>K</div>
           <div style={{ marginLeft: 20, display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 27, fontWeight: 900, letterSpacing: 3 }}>KAN POWERS</div>
-            <div style={{ marginTop: 4, color: "#b8bdb7", fontSize: 14, letterSpacing: 4 }}>MAINTENANCE SERVICES</div>
+            <div style={{ marginTop: 4, color: "#b8bdb7", fontSize: 14, letterSpacing: 4 }}>VENTURES</div>
           </div>
         </div>
         <div style={{ maxWidth: 820, display: "flex", flexDirection: "column" }}>

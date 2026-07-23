@@ -27,6 +27,7 @@ import { MobileMenu } from "@/components/MobileMenu";
 import { QuoteForm } from "@/components/QuoteForm";
 import {
   company,
+  inspectionOffer,
   industries,
   processSteps,
   reportingMetrics,
@@ -51,7 +52,7 @@ export default function Home() {
     telephone: company.primaryPhone,
     areaServed: { "@type": "Country", name: "Nigeria" },
     image: `${siteConfig.url}/opengraph-image`,
-    logo: `${siteConfig.url}/icon.svg`,
+    logo: `${siteConfig.url}/brand/kan-powers-ventures-icon.png`,
     sameAs: [company.instagramUrl],
     contactPoint: company.phones.map((phone) => ({
       "@type": "ContactPoint",
@@ -72,14 +73,14 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="wordmark" href="#top" aria-label="Kan Powers home">
-            <span className="wordmark-k">K</span>
-            <span><strong>KAN POWERS</strong><small>Maintenance Services</small></span>
+            <Image className="brand-icon" src="/brand/kan-powers-ventures-icon-web.png" alt="" width={44} height={34} priority />
+            <Image className="brand-wordmark" src="/brand/kan-powers-ventures-wordmark-web.png" alt="" width={185} height={34} priority />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#services">Services</a><a href="#about">About</a><a href="#industries">Industries</a>
             <a href="#reporting">Reporting</a><a href="#contact">Contact</a>
           </nav>
-          <a className="button button-small header-cta" href="#quote">Request a quote</a>
+          <a className="button button-small header-cta" href="#quote">Book free inspection</a>
           <MobileMenu />
         </div>
       </header>
@@ -89,10 +90,11 @@ export default function Home() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow eyebrow-light"><span /> Reliable maintenance across Nigeria</p>
+              <p className="offer-pill"><CheckCircle2 aria-hidden="true" /> {inspectionOffer.short}</p>
               <h1>Property care that keeps life and business moving.</h1>
               <p className="hero-lede">Dependable repairs, preventive maintenance and facility support for estates, organisations and commercial properties.</p>
               <div className="hero-actions">
-                <a className="button" href="#quote">Request a quote <ArrowRight aria-hidden="true" /></a>
+                <a className="button" href="#quote">Book a free inspection <ArrowRight aria-hidden="true" /></a>
                 <a className="button button-outline" href={whatsappHref()} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
               </div>
               <a className="hero-phone" href={company.phones[0].href}><Phone aria-hidden="true" /> Call {company.primaryPhone}</a>
@@ -105,7 +107,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="promise-bar"><div className="container promise-grid"><span>Reliable maintenance</span><span>Professional service</span><span>Lasting results</span></div></div>
+        <div className="promise-bar"><div className="container promise-grid"><span>First inspection free</span><span>Professional service</span><span>Clear quotes before work</span></div></div>
 
         <section id="about" className="section about-section">
           <div className="container about-grid">
@@ -137,7 +139,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading centered"><p className="eyebrow"><span /> A straightforward process</p><h2>Clear steps. No unnecessary complications.</h2></div>
             <ol className="process-grid">{processSteps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
-            <p className="process-note"><Phone aria-hidden="true" /> Need urgent help? Select “Emergency maintenance” in the form or call us directly.</p>
+            <p className="process-note"><CheckCircle2 aria-hidden="true" /> {inspectionOffer.detail}</p>
           </div>
         </section>
 
@@ -168,16 +170,16 @@ export default function Home() {
 
         <section id="contact" className="section contact-section">
           <div className="container contact-grid">
-            <div className="contact-copy"><p className="eyebrow"><span /> Start a conversation</p><h2>Tell us what your property needs.</h2><p>Request an assessment or describe the maintenance issue. We will review your enquiry and contact you using your preferred method.</p>
+            <div className="contact-copy"><p className="eyebrow"><span /> Start with a free inspection</p><h2>Tell us what your property needs.</h2><p>{inspectionOffer.detail} Describe the maintenance issue and we will contact you using your preferred method.</p>
               <div className="contact-options"><a href={whatsappHref()} target="_blank" rel="noreferrer"><span className="contact-icon">WA</span><span><small>WhatsApp</small><strong>{company.primaryPhone}</strong></span></a>{company.phones.map((phone) => <a href={phone.href} key={phone.display}><Phone aria-hidden="true" /><span><small>Call us</small><strong>{phone.display}</strong></span></a>)}<a href={`mailto:${company.email}`}><Mail aria-hidden="true" /><span><small>Email</small><strong>{company.email}</strong></span></a><div><MapPin aria-hidden="true" /><span><small>Service coverage</small><strong>{company.location}</strong></span></div></div>
             </div>
-            <div id="quote" className="quote-panel"><div className="quote-heading"><Wrench aria-hidden="true" /><div><p className="eyebrow">Request a quote</p><h2>How can we help?</h2></div></div><QuoteForm /></div>
+            <div id="quote" className="quote-panel"><div className="quote-heading"><Wrench aria-hidden="true" /><div><p className="eyebrow">First inspection free</p><h2>Book your inspection</h2></div></div><QuoteForm /></div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="container footer-grid"><div><a className="wordmark footer-wordmark" href="#top"><span className="wordmark-k">K</span><span><strong>KAN POWERS</strong><small>Maintenance Services</small></span></a><p>Reliable maintenance. Professional service. Lasting results.</p></div><div><h2>Explore</h2><a href="#services">Services</a><a href="#about">About</a><a href="#industries">Industries</a><a href="#reporting">Sample reporting</a></div><div><h2>Contact</h2><a href={company.phones[0].href}>{company.phones[0].display}</a><a href={company.phones[1].href}>{company.phones[1].display}</a><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.instagramUrl} target="_blank" rel="noreferrer">@{company.instagram}</a></div><div className="footer-action"><h2>Ready to get started?</h2><a className="button" href="#quote">Request a quote <ArrowRight aria-hidden="true" /></a><a href={whatsappHref()} target="_blank" rel="noreferrer">Or chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Kan Powers Maintenance Services.</p><p>{company.location}</p></div></footer>
-      <div className="mobile-contact-bar"><a href={company.phones[0].href}><Phone aria-hidden="true" /> Call</a><a href={whatsappHref()} target="_blank" rel="noreferrer">WhatsApp</a><a href="#quote">Get a quote</a></div>
+      <footer className="site-footer"><div className="container footer-grid"><div><a className="wordmark footer-wordmark" href="#top" aria-label="Kan Powers Ventures home"><Image className="brand-icon" src="/brand/kan-powers-ventures-icon-web.png" alt="" width={52} height={40} /><Image className="brand-wordmark" src="/brand/kan-powers-ventures-wordmark-web.png" alt="" width={217} height={40} /></a><p>Reliable maintenance. Professional service. Lasting results.</p></div><div><h2>Explore</h2><a href="#services">Services</a><a href="#about">About</a><a href="#industries">Industries</a><a href="#reporting">Sample reporting</a></div><div><h2>Contact</h2><a href={company.phones[0].href}>{company.phones[0].display}</a><a href={company.phones[1].href}>{company.phones[1].display}</a><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.instagramUrl} target="_blank" rel="noreferrer">@{company.instagram}</a></div><div className="footer-action"><h2>Your first inspection is free</h2><a className="button" href="#quote">Book free inspection <ArrowRight aria-hidden="true" /></a><a href={whatsappHref()} target="_blank" rel="noreferrer">Or chat on WhatsApp</a></div></div><div className="container footer-bottom"><p>© {new Date().getFullYear()} Kan Powers Ventures.</p><p>{company.location}</p></div></footer>
+      <div className="mobile-contact-bar"><a href={company.phones[0].href}><Phone aria-hidden="true" /> Call</a><a href={whatsappHref()} target="_blank" rel="noreferrer">WhatsApp</a><a href="#quote">Free inspection</a></div>
     </>
   );
 }
