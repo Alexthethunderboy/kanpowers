@@ -1,40 +1,200 @@
 "use client";
 
-import { FormEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { ArrowUpRight, CheckCircle2, RotateCcw } from "lucide-react";
 import { serviceOptions } from "@/data/company";
 
 export function QuoteForm() {
+  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+
     const data = new FormData(form);
     const lines = [
-      "Hello Kan Powers Ventures, I would like to arrange my free first inspection.",
+      "Hello Kan Powers Property Maintenance Agency, I would like to book a site inspection / request a quote.",
       "",
       `Name: ${data.get("name")}`,
       `Phone / WhatsApp: ${data.get("phone")}`,
-      `Email: ${data.get("email") || "Not provided"}`,
-      `Service: ${data.get("service")}`,
-      `Property type: ${data.get("property_type")}`,
+      `Service Needed: ${data.get("service")}`,
+      `Property Tier: ${data.get("property_tier")}`,
       `Location: ${data.get("location")}`,
-      `Preferred contact: ${data.get("preferred_contact")}`,
       "",
-      "Work description:",
+      "Brief Description:",
       String(data.get("message")),
     ];
-    window.open(`https://wa.me/2349044047895?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+
+    const url = `https://wa.me/2349044047895?text=${encodeURIComponent(lines.join("\n"))}`;
+    setSubmittedUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  return <form className="quote-form" onSubmit={handleSubmit} noValidate={false}>
-    <div className="form-row"><label>Full name<input name="name" type="text" autoComplete="name" required minLength={2} maxLength={80} placeholder="Your name" /></label><label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" required pattern="[+0-9][0-9 ()-]{7,19}" placeholder="e.g. +234 800 000 0000" /></label></div>
-    <div className="form-row"><label>Email <span>(optional)</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" /></label><label>Service needed<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{serviceOptions.map((service) => <option key={service} value={service}>{service}</option>)}<option>Emergency maintenance</option><option>Other / not sure</option></select></label></div>
-    <div className="form-row"><label>Property type<select name="property_type" required defaultValue=""><option value="" disabled>Select property type</option><option>Residential estate or home</option><option>Office or commercial building</option><option>Healthcare facility</option><option>Hotel or hospitality facility</option><option>School or institution</option><option>Religious centre</option><option>Other</option></select></label><label>Location<input name="location" type="text" required minLength={2} maxLength={100} placeholder="Town / area" /></label></div>
-    <label>Describe the work<textarea name="message" required minLength={10} maxLength={1500} rows={5} placeholder="Tell us what needs attention, when it started and any useful details." /></label>
-    <fieldset><legend>Preferred contact method</legend><div className="radio-row"><label><input type="radio" name="preferred_contact" value="WhatsApp" defaultChecked /> WhatsApp</label><label><input type="radio" name="preferred_contact" value="Phone" /> Phone</label><label><input type="radio" name="preferred_contact" value="Email" /> Email</label></div></fieldset>
-    <label className="consent"><input type="checkbox" name="consent" required /> <span>I agree that Kan Powers Ventures may use these details to respond to my enquiry.</span></label>
-    <button className="button submit-button" type="submit">Request my free inspection <ArrowUpRight aria-hidden="true" /></button>
-    <p className="form-disclaimer">Your first inspection has no inspection fee. Recommended maintenance or repair work is quoted separately. Your enquiry will open in WhatsApp for you to review and send; it does not confirm a booking time.</p>
-  </form>;
+  if (submittedUrl) {
+    return (
+      <div className="space-y-5 rounded border border-[#DCE3EC] bg-[#F4F7FA] p-6 text-[#0B2545]">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#9B7108]" aria-hidden="true" />
+          <div>
+            <h3 className="text-lg font-bold text-[#0B2545]">Your enquiry is ready for WhatsApp</h3>
+            <p className="mt-1 text-sm text-[#526275]">
+              If WhatsApp did not open automatically, click the button below to review and send your
+              inspection request directly.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={submittedUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="kp-chamfer inline-flex min-h-12 items-center justify-center gap-2 bg-[#D4A017] px-5 py-3 text-sm font-bold text-[#0B2545] transition hover:bg-[#E2B02B]"
+          >
+            Open WhatsApp Enquiry <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setSubmittedUrl(null)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded border border-[#DCE3EC] bg-white px-4 py-3 text-sm font-semibold text-[#0B2545] transition hover:border-[#0B2545]"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" /> Edit or Send Another
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form className="grid gap-4" onSubmit={handleSubmit} noValidate={false}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+          Full Name
+          <input
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={80}
+            placeholder="Your full name"
+            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] placeholder:text-[#7A8899] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+          />
+        </label>
+
+        <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+          Phone / WhatsApp
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            required
+            pattern="[+0-9][0-9 \\(\\)\\-]{7,19}"
+            placeholder="e.g. 0803 000 0000"
+            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] placeholder:text-[#7A8899] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+          />
+        </label>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+          Service Needed
+          <select
+            name="service"
+            required
+            defaultValue=""
+            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+          >
+            <option value="" disabled>
+              Select a service
+            </option>
+            {serviceOptions.map((service) => (
+              <option key={service} value={service}>
+                {service}
+              </option>
+            ))}
+            <option value="3 / 6 / 12-Month Maintenance Contract">
+              3 / 6 / 12-Month Maintenance Contract
+            </option>
+            <option value="Emergency Fault / Repair">Emergency Fault / Repair</option>
+          </select>
+        </label>
+
+        <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+          Property Tier / Type
+          <select
+            name="property_tier"
+            required
+            defaultValue=""
+            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+          >
+            <option value="" disabled>
+              Select property type
+            </option>
+            <option value="Tier 1: Starter & Residential (1-2 Bed Flat / Small Home)">
+              Tier 1: 1–2 Bed Flat / Small Home
+            </option>
+            <option value="Tier 2: Studios, Offices & Standard 4-5 Bed Duplex">
+              Tier 2: Studio, Office &amp; 4–5 Bed Duplex
+            </option>
+            <option value="Tier 3: Executive Duplex + BQ & Commercial">
+              Tier 3: Executive Duplex + BQ &amp; Commercial
+            </option>
+            <option value="Other / Estate / Industrial">Other / Estate / Industrial</option>
+          </select>
+        </label>
+      </div>
+
+      <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+        Location (Uyo / Akwa Ibom)
+        <input
+          name="location"
+          type="text"
+          required
+          minLength={2}
+          maxLength={100}
+          placeholder="e.g. Ewet Housing, Shelter Afrique, Oron Road, Uyo"
+          className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] placeholder:text-[#7A8899] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+        />
+      </label>
+
+      <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
+        Brief Description
+        <textarea
+          name="message"
+          required
+          minLength={10}
+          maxLength={1500}
+          rows={4}
+          placeholder="Describe the fault, installation, fabrication requirement, or contract plan you need."
+          className="mt-1.5 block min-h-28 w-full resize-y rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] placeholder:text-[#7A8899] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+        />
+      </label>
+
+      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#526275]">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0B2545]"
+        />
+        <span>
+          I agree that Kan Powers Property Maintenance Agency may use these details to respond to my
+          inspection or quote enquiry.
+        </span>
+      </label>
+
+      <button
+        className="kp-chamfer flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 bg-[#D4A017] px-6 py-3.5 text-sm font-bold text-[#0B2545] transition hover:-translate-y-0.5 hover:bg-[#E2B02B]"
+        type="submit"
+      >
+        Book Site Inspection / Request Quote <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <p className="text-center text-xs leading-relaxed text-[#526275]">
+        Free initial property inspection in Uyo. Itemized quotation provided before any work
+        begins. Submitting opens your prefilled enquiry in WhatsApp.
+      </p>
+    </form>
+  );
 }

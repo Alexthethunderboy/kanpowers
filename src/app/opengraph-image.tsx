@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Kan Powers Ventures — reliable property maintenance across Nigeria";
+export const alt =
+  "Kan Powers Property Maintenance Agency — multi-trade technical maintenance in Uyo";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -11,9 +12,8 @@ function asDataUrl(buffer: Buffer) {
 }
 
 export default async function OpenGraphImage() {
-  const [icon, wordmark, technician] = await Promise.all([
+  const [icon, technician] = await Promise.all([
     readFile(join(process.cwd(), "public/brand/kan-powers-ventures-icon-web.png")),
-    readFile(join(process.cwd(), "public/brand/kan-powers-ventures-wordmark-web.png")),
     readFile(join(process.cwd(), "public/images/kpms-electrical-maintenance-v2.png")),
   ]);
 
@@ -25,8 +25,8 @@ export default async function OpenGraphImage() {
         display: "flex",
         position: "relative",
         overflow: "hidden",
-        background: "#071f38",
-        color: "#fffdf8",
+        background: "#0B2545",
+        color: "#FFFFFF",
         fontFamily: "Arial, sans-serif",
       }}
     >
@@ -34,76 +34,81 @@ export default async function OpenGraphImage() {
         style={{
           width: 770,
           height: "100%",
-          padding: "50px 54px 46px 64px",
+          padding: "48px 54px 46px 64px",
           display: "flex",
           flexDirection: "column",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            width: 335,
-            height: 76,
-            padding: "12px 18px",
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            background: "#f7f3ea",
-            borderRadius: 12,
-          }}
-        >
-          <img src={asDataUrl(icon)} alt="" width={55} height={43} style={{ objectFit: "contain" }} />
-          <div style={{ width: 1, height: 40, display: "flex", background: "#d9d1c2" }} />
-          <img src={asDataUrl(wordmark)} alt="" width={222} height={41} style={{ objectFit: "contain" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div
+            style={{
+              width: 68,
+              height: 58,
+              padding: 8,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#FFFFFF",
+              borderRadius: 6,
+            }}
+          >
+            <img src={asDataUrl(icon)} alt="" width={50} height={39} style={{ objectFit: "contain" }} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: 1 }}>KAN POWERS</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#D4A017", letterSpacing: 2 }}>
+              PROPERTY MAINTENANCE AGENCY · RC 9633953
+            </div>
+          </div>
         </div>
 
-        <div style={{ marginTop: 54, display: "flex", alignItems: "center", color: "#efac32" }}>
-          <div style={{ width: 42, height: 4, display: "flex", marginRight: 14, background: "#efac32" }} />
-          <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: 3 }}>
-            PROPERTY CARE ACROSS NIGERIA
+        <div style={{ marginTop: 46, display: "flex", alignItems: "center", color: "#D4A017" }}>
+          <div style={{ width: 38, height: 4, display: "flex", marginRight: 14, background: "#D4A017" }} />
+          <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: 2.5 }}>
+            UYO, AKWA IBOM STATE · NIGERIA
           </div>
         </div>
 
         <div
           style={{
             maxWidth: 650,
-            marginTop: 24,
+            marginTop: 22,
             display: "flex",
             flexDirection: "column",
-            fontSize: 61,
-            lineHeight: 1.02,
+            fontSize: 56,
+            lineHeight: 1.05,
             fontWeight: 900,
-            letterSpacing: -2,
+            letterSpacing: -1.5,
           }}
         >
-          <div style={{ display: "flex" }}>Care that keeps life</div>
-          <div style={{ display: "flex", color: "#efac32" }}>&amp; business moving.</div>
+          <div style={{ display: "flex" }}>Multi-trade technical</div>
+          <div style={{ display: "flex", color: "#D4A017" }}>&amp; facility maintenance.</div>
         </div>
 
         <div
           style={{
             maxWidth: 620,
-            marginTop: 24,
+            marginTop: 22,
             display: "flex",
-            color: "#c5d0d9",
-            fontSize: 21,
+            color: "#D1DBE6",
+            fontSize: 20,
             lineHeight: 1.45,
           }}
         >
-          Reliable repairs, preventive maintenance and facility support for the places where
-          people live and work.
+          Electrical, generators, solar &amp; inverters, HVAC, metal fabrication, and 3/6/12-month
+          maintenance contracts.
         </div>
 
         <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 10 }}>
-          {["Electrical", "Plumbing", "HVAC", "Generators"].map((service) => (
+          {["Electrical", "Generators", "Solar", "HVAC", "Fabrication"].map((service) => (
             <div
               key={service}
               style={{
                 padding: "8px 13px",
                 display: "flex",
-                border: "1px solid #446079",
-                borderRadius: 999,
-                color: "#d9e0e6",
+                border: "1px solid rgba(212, 160, 23, 0.5)",
+                color: "#FFFFFF",
                 fontSize: 13,
                 fontWeight: 700,
               }}
@@ -128,7 +133,7 @@ export default async function OpenGraphImage() {
             inset: 0,
             display: "flex",
             background:
-              "linear-gradient(90deg, #071f38 0%, rgba(7,31,56,.28) 28%, rgba(7,31,56,.04) 100%)",
+              "linear-gradient(90deg, #0B2545 0%, rgba(11,37,69,.3) 30%, rgba(11,37,69,.05) 100%)",
           }}
         />
         <div
@@ -136,16 +141,16 @@ export default async function OpenGraphImage() {
             position: "absolute",
             right: 0,
             bottom: 0,
-            width: 215,
+            width: 230,
             height: 92,
-            padding: "22px 24px",
+            padding: "20px 24px",
             display: "flex",
             flexDirection: "column",
-            background: "#efac32",
-            color: "#071f38",
+            background: "#D4A017",
+            color: "#0B2545",
           }}
         >
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2 }}>FIRST INSPECTION</div>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2 }}>INITIAL INSPECTION</div>
           <div style={{ marginTop: 4, fontSize: 28, fontWeight: 900 }}>FREE</div>
         </div>
       </div>

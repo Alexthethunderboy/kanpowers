@@ -1,59 +1,211 @@
 export const company = {
-  name: "Kan Powers Ventures",
-  description: "First property inspection free for new clients, with reliable maintenance, repairs and preventive facility support across Nigeria.",
+  name: "Kan Powers Property Maintenance Agency",
+  shortName: "Kan Powers",
+  parentCompany: "Kan Powers Ventures",
+  rcNumber: "RC 9633953",
+  slogan: "With Powers, yes you Kan.",
+  description:
+    "Reliable, CAC-registered multi-trade technical maintenance, installation, and metal fabrication contractor serving commercial facilities, estates, and homes in Uyo and across Akwa Ibom State.",
   primaryPhone: "+234 904 404 7895",
   phones: [
-    { display: "+234 904 404 7895", href: "tel:+2349044047895" },
-    { display: "+234 903 364 3351", href: "tel:+2349033643351" },
+    { label: "WhatsApp", display: "+234 904 404 7895", href: "tel:+2349044047895" },
+    { label: "Phone", display: "+234 903 364 3351", href: "tel:+2349033643351" },
   ],
   email: "info@kanpowers.com",
   instagram: "KanPowersMaintenance",
   instagramUrl: "https://www.instagram.com/KanPowersMaintenance/",
-  location: "Serving clients across Nigeria",
+  address: "180 B. G. Bassey Avenue, Ewet Housing Estate, Uyo, Akwa Ibom State",
+  shortAddress: "180 B. G. Bassey Avenue, Ewet Housing Estate, Uyo",
+  location: "Uyo, Akwa Ibom State, Nigeria",
 } as const;
 
 export const inspectionOffer = {
-  short: "Your first inspection is free",
-  detail: "New clients pay no inspection fee for their first property visit. Any recommended work is quoted separately before it begins.",
+  short: "Book your free initial property inspection",
+  detail:
+    "New clients receive a free initial site inspection in Uyo with a clear, itemized quotation before any work begins.",
 } as const;
 
 export const services = [
-  { title: "Property & facility maintenance", description: "Planned and responsive support that keeps buildings functional, safe and presentable.", items: ["Routine inspections", "Preventive maintenance programmes", "General building repairs"] },
-  { title: "Electrical services", description: "Practical electrical support for reliable lighting, power distribution and everyday use.", items: ["Fault detection and repairs", "Lighting maintenance", "Distribution-board maintenance"] },
-  { title: "Plumbing & water systems", description: "Find and resolve water, pipe and drainage problems before they cause wider damage.", items: ["Pipe and leak repairs", "Water-system maintenance", "Drainage and sewage repairs"] },
-  { title: "Generator & backup power", description: "Preventive attention and troubleshooting to help backup-power systems remain dependable.", items: ["Generator servicing", "Troubleshooting and repairs", "Fuel-system inspection"] },
-  { title: "Air conditioning & HVAC", description: "Installation and maintenance support for comfortable, dependable indoor environments.", items: ["AC installation", "Servicing and repairs", "Preventive HVAC maintenance"] },
-  { title: "Repairs & renovations", description: "Targeted improvement work that restores appearance, usability and property value.", items: ["Painting and finishing", "Ceiling and flooring repairs", "Interior and exterior renovations"] },
+  {
+    title: "Electrical Wiring & Lighting",
+    description:
+      "Commercial and residential wiring, lighting installations, fault troubleshooting, and electrical upgrades.",
+    items: [
+      "Full & partial building wiring",
+      "Lighting & distribution-board upgrades",
+      "Fault diagnostics & safety repairs",
+    ],
+  },
+  {
+    title: "Generator Repairs & Servicing",
+    description:
+      "Routine maintenance, diagnostics, mechanical/electrical repairs, and preventive maintenance contracts.",
+    items: [
+      "Scheduled oil & filter servicing",
+      "Mechanical & electrical fault repairs",
+      "Fuel-system & changeover checks",
+    ],
+  },
+  {
+    title: "Solar & Inverter Installations",
+    description:
+      "Solar panel mounting, inverter setup, battery bank integration, and dependable backup power solutions.",
+    items: [
+      "Solar array sizing & roof mounting",
+      "Inverter & battery bank integration",
+      "System health & charge audits",
+    ],
+  },
+  {
+    title: "Air-Conditioning (HVAC) Servicing",
+    description:
+      "AC installation, routine servicing, gas recharging, and cooling system repairs for homes and offices.",
+    items: [
+      "Split & commercial AC installation",
+      "Deep coil cleaning & gas recharging",
+      "Compressor & cooling diagnostics",
+    ],
+  },
+  {
+    title: "Metal Fabrication",
+    description:
+      "Custom generator house fabrication and structural/protective metalwork built for durability and security.",
+    items: [
+      "Custom generator houses & enclosures",
+      "Protective cages, gates & railings",
+      "Structural steel & weld repairs",
+    ],
+  },
+  {
+    title: "Facility Maintenance Contracts",
+    description:
+      "Scheduled preventive maintenance packages for offices, studios, estates, and commercial properties.",
+    items: [
+      "3, 6 & 12-month preventive plans",
+      "Plumbing, painting, POP & general upkeep",
+      "Priority dispatch & facility health audits",
+    ],
+  },
+] as const;
+
+export const contractPlans = [
+  {
+    duration: "3-Month Plan",
+    name: "Quarterly Care",
+    badge: "Baseline",
+    highlighted: false,
+    features: [
+      "Scheduled preventive visits",
+      "Essential system diagnostics",
+      "Priority fault response",
+      "Basic technical health reports",
+    ],
+  },
+  {
+    duration: "6-Month Plan",
+    name: "Semi-Annual Protection",
+    badge: "Save 5%",
+    highlighted: false,
+    features: [
+      "6 months of routine preventive care",
+      "Save 5% on contract cost",
+      "Priority dispatch & fault fixing",
+      "Preferred client repair rates",
+    ],
+  },
+  {
+    duration: "12-Month Plan",
+    name: "Annual Total Peace of Mind",
+    badge: "Save 10% · Best Value",
+    highlighted: true,
+    features: [
+      "Year-round scheduled servicing",
+      "Save 10% on contract cost",
+      "Top-priority emergency response",
+      "Complete facility health audits",
+    ],
+  },
+] as const;
+
+export const propertyTiers = [
+  {
+    tier: "Tier 1: Starter & Residential",
+    scope: "1–2 Bed Flats & Small Homes",
+  },
+  {
+    tier: "Tier 2: Studios & 4–5 Bed Duplexes",
+    scope: "Studios, Offices & Standard 4–5 Bed Duplexes",
+  },
+  {
+    tier: "Tier 3: Executive & Commercial",
+    scope: "Executive 4–5 Bed Duplex + BQ & Commercial Properties",
+  },
+] as const;
+
+export const paymentOptions = [
+  "100% Upfront",
+  "70/30 Split",
+  "Quarterly Installments Available",
 ] as const;
 
 export const processSteps = [
-  { title: "Share the need", description: "Call, message or send the form with the issue, property type and location." },
-  { title: "Free first inspection", description: "We review the request and, when a visit is needed, arrange your first property inspection at no charge." },
-  { title: "Quote & schedule", description: "You receive the proposed scope, pricing and an agreed time for the work." },
-  { title: "Service & follow-up", description: "The work is carried out, checked and communicated clearly through completion." },
+  {
+    title: "Request Inspection",
+    description: "Call, WhatsApp, or submit the form with your location in Uyo and the issue.",
+  },
+  {
+    title: "Free Site Assessment",
+    description: "Our technical team inspects your property or equipment at no initial inspection fee.",
+  },
+  {
+    title: "Itemized Quotation",
+    description: "You receive a clear, itemized scope, pricing, and timeline before work starts.",
+  },
+  {
+    title: "Execution & Follow-Up",
+    description: "Work is completed safely, tested thoroughly, and backed by preventive follow-up.",
+  },
 ] as const;
 
-export const industries = ["Residential estates", "Hospitals & healthcare", "Corporate offices", "Hotels & hospitality", "Educational institutions", "Religious centres", "Retail facilities", "Commercial buildings"] as const;
-
-export const strengths = [
-  { title: "Responsive support", description: "Clear contact routes and practical attention when a maintenance need arises." },
-  { title: "Skilled workmanship", description: "The right technical care for electrical, plumbing, generator, HVAC and building work." },
-  { title: "Preventive thinking", description: "Planned care that identifies needs early and helps reduce avoidable disruption." },
-  { title: "Safety first", description: "Responsible working practices that protect people, property and the work environment." },
-  { title: "Quality checks", description: "Careful execution and follow-up rather than simply leaving when the repair is done." },
-  { title: "Practical value", description: "Cost-conscious recommendations focused on what the property genuinely needs." },
+export const trustPillars = [
+  {
+    title: "CAC Registered (RC 9633953)",
+    description:
+      "Operating as Kan Powers Property Maintenance Agency, a subsidiary of CAC-registered Kan Powers Ventures.",
+  },
+  {
+    title: "Multi-Trade Under One Roof",
+    description:
+      "Electrical, generators, solar/inverters, HVAC, metal fabrication, and general facility upkeep from one accountable team.",
+  },
+  {
+    title: "Free Inspection & Itemized Quotes",
+    description:
+      "Every engagement starts with a thorough site inspection and transparent itemized pricing before any work begins.",
+  },
+  {
+    title: "Local Uyo & Akwa Ibom Expertise",
+    description:
+      "Based at Ewet Housing Estate, Uyo — built for fast dispatch across estates, studios, offices, and commercial sites.",
+  },
 ] as const;
 
-export const reportingMetrics = [
-  { label: "Maintenance completion", value: 96, status: "Excellent" },
-  { label: "Fault resolution", value: 92, status: "Excellent" },
-  { label: "Resident satisfaction", value: 94, status: "Excellent" },
-  { label: "Preventive maintenance", value: 98, status: "Excellent" },
+export const industries = [
+  "Residential estates",
+  "Corporate offices",
+  "Studios & creative spaces",
+  "Hotels & hospitality",
+  "Hospitals & healthcare",
+  "Educational institutions",
+  "Religious centres",
+  "Retail & commercial buildings",
 ] as const;
 
 export const serviceOptions = services.map((service) => service.title);
 
-export function whatsappHref(service?: string) {
-  const detail = service ? ` about ${service}` : "";
-  return `https://wa.me/2349044047895?text=${encodeURIComponent(`Hello Kan Powers Ventures, I would like to make a maintenance enquiry${detail} and arrange my free first inspection.`)}`;
+export function whatsappHref(detailText?: string) {
+  const detail = detailText ? ` about ${detailText}` : "";
+  return `https://wa.me/2349044047895?text=${encodeURIComponent(
+    `Hello Kan Powers Property Maintenance Agency, I would like to make an enquiry${detail} and book my free initial property inspection.`
+  )}`;
 }
