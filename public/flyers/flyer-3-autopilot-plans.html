@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kan Powers — Put Your Property Maintenance on Autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 1080px 1350px; margin: 0; }
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #0B2545;
+      font-family: "Open Sans", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .chamfer { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+    .header {
+      background: #0B2545;
+      color: #FFFFFF;
+      padding: 36px 52px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 5px solid #D4A017;
+    }
+    .logo-badge {
+      width: 96px;
+      height: 78px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .logo-badge img { width: 66px; height: auto; object-fit: contain; }
+    .brand-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #D4A017;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-family: "Montserrat", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      margin-top: 7px;
+    }
+    .brand-rc { font-size: 15px; font-weight: 600; color: #CBD5E1; margin-top: 6px; }
+    .main {
+      flex: 1;
+      padding: 30px 48px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background: #F4F7FA;
+    }
+    .hero-copy { text-align: center; }
+    .hero-copy h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #0B2545;
+      line-height: 1.1;
+    }
+    .hero-copy h2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #7D5A00;
+      margin-top: 6px;
+    }
+    .hero-copy p {
+      font-size: 17px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 8px;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .plan {
+      background: #0B2545;
+      color: #FFFFFF;
+      padding: 24px 20px;
+      border-top: 6px solid #D4A017;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.best {
+      background: #13315C;
+      border: 2px solid #D4A017;
+      border-top: 8px solid #D4A017;
+    }
+    .plan-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #D4A017;
+      color: #0B2545;
+      padding: 4px 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .plan h3 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .plan .sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: #D4A017;
+      margin-top: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .plan ul {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #E2E8F0;
+      line-height: 1.35;
+    }
+    .plan li::before { content: "✓ "; color: #D4A017; font-weight: 900; }
+    .service-strip {
+      background: #0B2545;
+      color: #FFFFFF;
+      padding: 20px 24px;
+      border-left: 8px solid #D4A017;
+    }
+    .service-strip-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #D4A017;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .service-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pill {
+      background: #13315C;
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      padding: 10px 12px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0B2545;
+      padding: 4px 6px;
+    }
+    .trust-row span::before { content: "✓ "; color: #7D5A00; }
+    .footer {
+      background: #0B2545;
+      color: #FFFFFF;
+      padding: 22px 48px 24px;
+      text-align: center;
+    }
+    .footer-cta {
+      font-family: "Montserrat", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .footer-slogan {
+      font-family: "Montserrat", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #D4A017;
+      margin-top: 4px;
+    }
+    .contact-bar {
+      margin: 14px auto 10px;
+      background: #D4A017;
+      color: #0B2545;
+      padding: 11px 28px;
+      display: inline-flex;
+      gap: 32px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .address { font-size: 16px; font-weight: 600; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo-badge chamfer">
+      <img src="../brand/kan-powers-ventures-icon-web.png" alt="KP Logo" />
+    </div>
+    <div class="brand-title">KAN POWERS</div>
+    <div class="brand-sub">PROPERTY MAINTENANCE AGENCY</div>
+    <div class="brand-rc">A Subsidiary of Kan Powers Ventures · RC 9633953</div>
+  </header>
+
+  <main class="main">
+    <div class="hero-copy">
+      <h1>STOP WAITING FOR BREAKDOWNS!</h1>
+      <h2>PUT YOUR PROPERTY MAINTENANCE ON AUTOPILOT</h2>
+      <p>Comprehensive Preventive Care &amp; Servicing for Homes, Studios, Offices &amp; Businesses in Uyo</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan chamfer">
+        <span class="plan-badge">Baseline</span>
+        <h3>3-MONTH PLAN</h3>
+        <div class="sub">Quarterly Care</div>
+        <ul>
+          <li>Scheduled Preventive Visits</li>
+          <li>Essential System Diagnostics</li>
+          <li>Priority Fault Response</li>
+          <li>Basic Technical Health Reports</li>
+        </ul>
+      </article>
+
+      <article class="plan chamfer">
+        <span class="plan-badge">Save 5%</span>
+        <h3>6-MONTH PLAN</h3>
+        <div class="sub">Semi-Annual Protection</div>
+        <ul>
+          <li>6 Months of Routine Care</li>
+          <li>Save 5% on Contract Cost</li>
+          <li>Priority Dispatch &amp; Fault Fixing</li>
+          <li>Preferred Client Repair Rates</li>
+        </ul>
+      </article>
+
+      <article class="plan best chamfer">
+        <span class="plan-badge">Save 10% · Best Value</span>
+        <h3>12-MONTH PLAN</h3>
+        <div class="sub">Annual Peace of Mind</div>
+        <ul>
+          <li>Year-Round Scheduled Servicing</li>
+          <li>Save 10% on Contract Cost</li>
+          <li>Top-Priority Emergency Response</li>
+          <li>Complete Facility Health Audits</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="service-strip chamfer">
+      <div class="service-strip-title">WHAT WE SERVICE &amp; MAINTAIN</div>
+      <div class="service-pills">
+        <div class="pill">Electrical Wiring &amp; Lighting</div>
+        <div class="pill">Generators &amp; Backup Power</div>
+        <div class="pill">Solar &amp; Inverters</div>
+        <div class="pill">Air-Conditioning (HVAC)</div>
+        <div class="pill">Metal Fabrication</div>
+        <div class="pill">Plumbing, Painting &amp; POP</div>
+      </div>
+    </div>
+
+    <div class="trust-row">
+      <span>CAC Registered Agency</span>
+      <span>Multi-Trade Technical Team</span>
+      <span>Lower Repair Costs</span>
+      <span>Itemized Quotations</span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cta">BOOK YOUR FREE INITIAL PROPERTY INSPECTION TODAY!</div>
+    <div class="footer-slogan">WITH POWERS, YES YOU KAN</div>
+    <div class="contact-bar chamfer">
+      <span>Phone: 0903 364 3351</span>
+      <span>WhatsApp: 0904 404 7895</span>
+    </div>
+    <div class="address">180 B. G. Bassey Avenue, Ewet Housing Estate, Uyo, Akwa Ibom State</div>
+  </footer>
+</body>
+</html>

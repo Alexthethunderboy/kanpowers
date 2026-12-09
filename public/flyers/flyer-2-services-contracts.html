@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kan Powers — Core Services &amp; Maintenance Contracts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 1080px 1350px; margin: 0; }
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #0B2545;
+      color: #FFFFFF;
+      font-family: "Open Sans", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        linear-gradient(to right, rgba(212, 160, 23, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 160, 23, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .chamfer { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+    .header {
+      padding: 40px 56px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 2px solid rgba(212, 160, 23, 0.35);
+      background: linear-gradient(180deg, #071A33 0%, #0B2545 100%);
+    }
+    .logo-badge {
+      width: 106px;
+      height: 86px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .logo-badge img { width: 74px; height: auto; object-fit: contain; }
+    .brand-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 50px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #D4A017;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-family: "Montserrat", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      margin-top: 8px;
+    }
+    .brand-rc {
+      font-size: 16px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-top: 8px;
+    }
+    .main {
+      flex: 1;
+      padding: 32px 56px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .offer-banner {
+      background: #13315C;
+      border: 2px solid #D4A017;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .offer-banner .kicker {
+      font-family: "Montserrat", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #D4A017;
+      letter-spacing: 0.04em;
+    }
+    .offer-banner h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+    }
+    .offer-banner .save {
+      display: inline-block;
+      margin-top: 10px;
+      background: #FFFFFF;
+      color: #0B2545;
+      padding: 7px 20px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+    .service-card {
+      background: #FFFFFF;
+      color: #0B2545;
+      border-top: 6px solid #D4A017;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(7, 26, 51, 0.35);
+    }
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .service-num {
+      background: #0B2545;
+      color: #D4A017;
+      padding: 4px 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    .service-card h2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0B2545;
+      line-height: 1.2;
+    }
+    .service-card p {
+      margin-top: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .slogan-bar {
+      background: #D4A017;
+      color: #0B2545;
+      text-align: center;
+      padding: 15px 24px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+    .footer {
+      background: #071A33;
+      padding: 20px 56px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: center;
+      gap: 38px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .footer-row span strong { color: #D4A017; }
+    .footer-address { font-size: 17px; font-weight: 600; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo-badge chamfer">
+      <img src="../brand/kan-powers-ventures-icon-web.png" alt="KP Logo" />
+    </div>
+    <div class="brand-title">KAN POWERS</div>
+    <div class="brand-sub">PROPERTY MAINTENANCE AGENCY</div>
+    <div class="brand-rc">A Subsidiary of Kan Powers Ventures · RC 9633953</div>
+  </header>
+
+  <main class="main">
+    <div class="offer-banner chamfer">
+      <div class="kicker">3, 6 &amp; 12-MONTH</div>
+      <h1>MAINTENANCE CONTRACTS</h1>
+      <div class="save">SAVE 5% ON 6-MONTH · SAVE 10% ON 12-MONTH</div>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">01</span></div>
+        <h2>Electrical Wiring &amp; Lighting</h2>
+        <p>Commercial &amp; residential wiring, lighting installations, fault troubleshooting &amp; upgrades.</p>
+      </article>
+
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">02</span></div>
+        <h2>Generator Repairs &amp; Servicing</h2>
+        <p>Routine servicing, diagnostics, mechanical/electrical repairs &amp; preventive contracts.</p>
+      </article>
+
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">03</span></div>
+        <h2>Solar &amp; Inverter Installations</h2>
+        <p>Solar panel mounting, inverter setup, battery bank integration &amp; backup power.</p>
+      </article>
+
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">04</span></div>
+        <h2>Air-Conditioning (HVAC)</h2>
+        <p>AC installation, deep servicing, gas recharging &amp; cooling system diagnostics.</p>
+      </article>
+
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">05</span></div>
+        <h2>Metal Fabrication</h2>
+        <p>Custom generator house fabrication and structural/protective metalwork.</p>
+      </article>
+
+      <article class="service-card chamfer">
+        <div class="service-top"><span class="service-num">06</span></div>
+        <h2>Facility Maintenance Contracts</h2>
+        <p>Scheduled preventive care including plumbing, painting, POP &amp; general upkeep.</p>
+      </article>
+    </div>
+  </main>
+
+  <div class="slogan-bar">WITH POWERS, YES YOU KAN</div>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span><strong>Phone:</strong> 0903 364 3351</span>
+      <span><strong>WhatsApp:</strong> 0904 404 7895</span>
+    </div>
+    <div class="footer-address">180 B. G. Bassey Avenue, Ewet Housing Estate, Uyo, Akwa Ibom State</div>
+  </footer>
+</body>
+</html>

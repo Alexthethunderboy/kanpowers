@@ -151,13 +151,13 @@ export default function Home() {
 
       <main id="top">
         {/* Hero */}
-        <section className="kp-grid-pattern relative overflow-hidden bg-[#0B2545] py-14 text-white sm:py-20 lg:py-24">
+        <section className="relative overflow-hidden bg-[#0B2545] py-14 text-white sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
             <div>
-              <div className="mb-5 inline-flex flex-wrap items-center gap-2 border border-[#D4A017]/50 bg-[#13315C] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#D4A017]">
-                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>CAC Registered ({company.rcNumber}) · Uyo, Akwa Ibom</span>
-              </div>
+              <p className="mb-4 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#D4A017]">
+                <span className="h-0.5 w-7 bg-[#D4A017]" />
+                Uyo, Akwa Ibom State
+              </p>
 
               <h1 className="text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[54px]">
                 Multi-Trade Technical &amp; Property Maintenance in{" "}
@@ -209,8 +209,8 @@ export default function Home() {
             <div className="relative">
               <div className="kp-chamfer-lg relative aspect-[4/4.5] min-h-[380px] w-full overflow-hidden border-2 border-[#D4A017] bg-[#071A33] shadow-2xl">
                 <Image
-                  src="/images/kpms-electrical-maintenance-v2.png"
-                  alt="Kan Powers technician inspecting an electrical distribution panel"
+                  src="/images/kpms-electrical-maintenance-v3.jpg"
+                  alt="Kan Powers electrical technician in branded navy polo inspecting a distribution panel"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -256,7 +256,7 @@ export default function Home() {
                   Core Technical Services
                 </p>
                 <h2 className="text-3xl font-extrabold text-[#0B2545] sm:text-4xl">
-                  Six specialized trades under one accountable agency.
+                  What we install, service, and maintain.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-[#526275] sm:text-base">
@@ -271,55 +271,47 @@ export default function Home() {
                 return (
                   <article
                     key={service.title}
-                    className="flex flex-col overflow-hidden border border-[#DCE3EC] bg-white shadow-sm transition hover:-translate-y-1 hover:border-[#0B2545] hover:shadow-xl"
+                    className="flex flex-col border border-[#DCE3EC] border-t-4 border-t-[#0B2545] bg-white p-6 transition hover:-translate-y-0.5 hover:border-t-[#D4A017] hover:shadow-lg"
                   >
-                    <div className="flex items-center justify-between bg-[#0B2545] px-6 py-4 text-white">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center bg-[#D4A017] text-[#0B2545]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D4A017]">
-                          Service 0{index + 1}
-                        </span>
-                      </div>
-                      <span className="h-2 w-2 bg-[#D4A017]" />
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#0B2545] text-[#D4A017]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-lg font-bold leading-snug text-[#0B2545]">
+                        {service.title}
+                      </h3>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="text-xl font-bold text-[#0B2545]">{service.title}</h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#526275]">
-                        {service.description}
-                      </p>
+                    <p className="text-sm leading-relaxed text-[#526275]">{service.description}</p>
 
-                      <ul className="my-6 space-y-2.5 border-t border-[#DCE3EC] pt-5 text-sm text-[#243447]">
-                        {service.items.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5">
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A017]"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <ul className="my-5 space-y-2 border-t border-[#DCE3EC] pt-4 text-sm text-[#243447]">
+                      {service.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A017]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                      <div className="mt-auto flex items-center justify-between border-t border-[#DCE3EC] pt-4">
-                        <a
-                          href="#quote"
-                          className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545] transition hover:text-[#7D5A00]"
-                        >
-                          Request Inspection
-                        </a>
-                        <a
-                          href={whatsappHref(service.title)}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Request quote for ${service.title} on WhatsApp`}
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7D5A00] transition hover:text-[#0B2545]"
-                        >
-                          Request Quote <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      </div>
+                    <div className="mt-auto flex items-center justify-between border-t border-[#DCE3EC] pt-4">
+                      <a
+                        href="#quote"
+                        className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545] transition hover:text-[#7D5A00]"
+                      >
+                        Request Inspection
+                      </a>
+                      <a
+                        href={whatsappHref(service.title)}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Request quote for ${service.title} on WhatsApp`}
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#7D5A00] transition hover:text-[#0B2545]"
+                      >
+                        Request Quote <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     </div>
                   </article>
                 );
@@ -329,7 +321,7 @@ export default function Home() {
         </section>
 
         {/* Maintenance Contracts Banner */}
-        <section id="contracts" className="kp-grid-pattern bg-[#0B2545] py-16 text-white sm:py-24">
+        <section id="contracts" className="bg-[#0B2545] py-16 text-white sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
@@ -338,7 +330,7 @@ export default function Home() {
                   3, 6 &amp; 12-Month Maintenance Contracts
                 </p>
                 <h2 className="max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">
-                  Stop waiting for breakdowns. Put your property maintenance on autopilot.
+                  Scheduled preventive maintenance for Uyo homes, studios, and estates.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-slate-300">
@@ -451,15 +443,12 @@ export default function Home() {
                 </h2>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {trustPillars.map((pillar, index) => (
+                  {trustPillars.map((pillar) => (
                     <article
                       key={pillar.title}
-                      className="border border-[#DCE3EC] bg-white p-5 shadow-sm"
+                      className="border border-[#DCE3EC] border-l-4 border-l-[#D4A017] bg-white p-5"
                     >
-                      <span className="text-xs font-extrabold tracking-[0.14em] text-[#7D5A00]">
-                        0{index + 1}
-                      </span>
-                      <h3 className="mt-2 text-base font-bold text-[#0B2545]">{pillar.title}</h3>
+                      <h3 className="text-base font-bold text-[#0B2545]">{pillar.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[#526275]">
                         {pillar.description}
                       </p>
@@ -471,8 +460,8 @@ export default function Home() {
               <div className="space-y-6">
                 <div className="kp-chamfer-lg relative aspect-[16/11] w-full overflow-hidden border-2 border-[#0B2545] bg-[#0B2545] shadow-xl">
                   <Image
-                    src="/images/kpms-field-inspection-v2.png"
-                    alt="Field engineer inspecting an outdoor electrical installation in Uyo"
+                    src="/images/kpms-field-inspection-v3.jpg"
+                    alt="Kan Powers field engineer in branded safety vest inspecting a standby generator and HVAC units"
                     fill
                     sizes="(max-width: 1024px) 100vw, 44vw"
                     className="object-cover"
@@ -512,7 +501,7 @@ export default function Home() {
                 How We Work
               </p>
               <h2 className="text-3xl font-extrabold text-[#0B2545] sm:text-4xl">
-                Free site inspection to itemized quote — zero guesswork.
+                From site inspection to itemized quote.
               </h2>
             </div>
 

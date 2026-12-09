@@ -14,7 +14,7 @@ function asDataUrl(buffer: Buffer) {
 export default async function OpenGraphImage() {
   const [icon, technician] = await Promise.all([
     readFile(join(process.cwd(), "public/brand/kan-powers-ventures-icon-web.png")),
-    readFile(join(process.cwd(), "public/images/kpms-electrical-maintenance-v2.png")),
+    readFile(join(process.cwd(), "public/images/kpms-electrical-maintenance-v3.jpg")),
   ]);
 
   return new ImageResponse(

@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowUpRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ChevronDown, RotateCcw } from "lucide-react";
 import { serviceOptions } from "@/data/company";
 
 export function QuoteForm() {
@@ -99,49 +99,61 @@ export function QuoteForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
           Service Needed
-          <select
-            name="service"
-            required
-            defaultValue=""
-            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
-          >
-            <option value="" disabled>
-              Select a service
-            </option>
-            {serviceOptions.map((service) => (
-              <option key={service} value={service}>
-                {service}
+          <div className="relative mt-1.5">
+            <select
+              name="service"
+              required
+              defaultValue=""
+              className="block min-h-12 w-full appearance-none rounded border border-[#CBD5E1] bg-white py-2.5 pl-3.5 pr-10 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+            >
+              <option value="" disabled>
+                Select a service
               </option>
-            ))}
-            <option value="3 / 6 / 12-Month Maintenance Contract">
-              3 / 6 / 12-Month Maintenance Contract
-            </option>
-            <option value="Emergency Fault / Repair">Emergency Fault / Repair</option>
-          </select>
+              {serviceOptions.map((service) => (
+                <option key={service} value={service}>
+                  {service}
+                </option>
+              ))}
+              <option value="3 / 6 / 12-Month Maintenance Contract">
+                3 / 6 / 12-Month Maintenance Contract
+              </option>
+              <option value="Emergency Fault / Repair">Emergency Fault / Repair</option>
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526275]"
+              aria-hidden="true"
+            />
+          </div>
         </label>
 
         <label className="block text-xs font-bold uppercase tracking-wide text-[#0B2545]">
           Property Tier / Type
-          <select
-            name="property_tier"
-            required
-            defaultValue=""
-            className="mt-1.5 block min-h-12 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
-          >
-            <option value="" disabled>
-              Select property type
-            </option>
-            <option value="Tier 1: Starter & Residential (1-2 Bed Flat / Small Home)">
-              Tier 1: 1–2 Bed Flat / Small Home
-            </option>
-            <option value="Tier 2: Studios, Offices & Standard 4-5 Bed Duplex">
-              Tier 2: Studio, Office &amp; 4–5 Bed Duplex
-            </option>
-            <option value="Tier 3: Executive Duplex + BQ & Commercial">
-              Tier 3: Executive Duplex + BQ &amp; Commercial
-            </option>
-            <option value="Other / Estate / Industrial">Other / Estate / Industrial</option>
-          </select>
+          <div className="relative mt-1.5">
+            <select
+              name="property_tier"
+              required
+              defaultValue=""
+              className="block min-h-12 w-full appearance-none rounded border border-[#CBD5E1] bg-white py-2.5 pl-3.5 pr-10 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
+            >
+              <option value="" disabled>
+                Select property type
+              </option>
+              <option value="Tier 1: Starter & Residential (1-2 Bed Flat / Small Home)">
+                Tier 1: 1–2 Bed Flat / Small Home
+              </option>
+              <option value="Tier 2: Studios, Offices & Standard 4-5 Bed Duplex">
+                Tier 2: Studio, Office &amp; 4–5 Bed Duplex
+              </option>
+              <option value="Tier 3: Executive Duplex + BQ & Commercial">
+                Tier 3: Executive Duplex + BQ &amp; Commercial
+              </option>
+              <option value="Other / Estate / Industrial">Other / Estate / Industrial</option>
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526275]"
+              aria-hidden="true"
+            />
+          </div>
         </label>
       </div>
 

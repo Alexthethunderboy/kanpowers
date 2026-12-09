@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kan Powers — Property Tiers &amp; Payment Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 1080px 1350px; margin: 0; }
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #0B2545;
+      color: #FFFFFF;
+      font-family: "Open Sans", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        linear-gradient(to right, rgba(212, 160, 23, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 160, 23, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .chamfer { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+    .header {
+      padding: 44px 56px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 2px solid rgba(212, 160, 23, 0.35);
+      background: linear-gradient(180deg, #071A33 0%, #0B2545 100%);
+    }
+    .logo-badge {
+      width: 112px;
+      height: 92px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .logo-badge img { width: 78px; height: auto; object-fit: contain; }
+    .brand-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #D4A017;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-family: "Montserrat", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      margin-top: 8px;
+    }
+    .brand-rc {
+      font-size: 16px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+    .main {
+      flex: 1;
+      padding: 36px 56px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .headline-box {
+      background: #13315C;
+      border: 2px solid #D4A017;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .headline-box h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+    }
+    .headline-box p {
+      margin-top: 8px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #D4A017;
+    }
+    .tiers { display: flex; flex-direction: column; gap: 18px; }
+    .tier-card {
+      background: #FFFFFF;
+      color: #0B2545;
+      border-left: 10px solid #D4A017;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 12px 30px rgba(7, 26, 51, 0.35);
+    }
+    .tier-num {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: #0B2545;
+      color: #D4A017;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+    }
+    .tier-num small { font-size: 11px; letter-spacing: 0.14em; color: #FFFFFF; }
+    .tier-num span { font-size: 26px; line-height: 1; margin-top: 2px; }
+    .tier-body h2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #0B2545;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .tier-body p {
+      margin-top: 6px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .payment-card {
+      background: #FFFFFF;
+      color: #0B2545;
+      border: 2px solid #D4A017;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .payment-tag {
+      background: #0B2545;
+      color: #D4A017;
+      padding: 10px 18px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .payment-options {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0B2545;
+    }
+    .slogan-bar {
+      background: #D4A017;
+      color: #0B2545;
+      text-align: center;
+      padding: 15px 24px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+    .footer {
+      background: #071A33;
+      padding: 22px 56px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: center;
+      gap: 38px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .footer-row span strong { color: #D4A017; }
+    .footer-address {
+      font-size: 17px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo-badge chamfer">
+      <img src="../brand/kan-powers-ventures-icon-web.png" alt="KP Logo" />
+    </div>
+    <div class="brand-title">KAN POWERS</div>
+    <div class="brand-sub">PROPERTY MAINTENANCE AGENCY</div>
+    <div class="brand-rc">A Subsidiary of Kan Powers Ventures · RC 9633953</div>
+  </header>
+
+  <main class="main">
+    <div class="headline-box chamfer">
+      <h1>PROPERTY TIERS &amp; FLEXIBLE PAYMENT OPTIONS</h1>
+      <p>3-MONTH BASELINE · 6-MONTH SAVE 5% · 12-MONTH SAVE 10%</p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier-card chamfer">
+        <div class="tier-num chamfer"><small>TIER</small><span>01</span></div>
+        <div class="tier-body">
+          <h2>Starter &amp; Residential</h2>
+          <p>1–2 Bed Flats &amp; Small Homes</p>
+        </div>
+      </article>
+
+      <article class="tier-card chamfer">
+        <div class="tier-num chamfer"><small>TIER</small><span>02</span></div>
+        <div class="tier-body">
+          <h2>Studios &amp; 4–5 Bed Duplexes</h2>
+          <p>Studios, Offices &amp; Standard 4–5 Bed Duplexes</p>
+        </div>
+      </article>
+
+      <article class="tier-card chamfer">
+        <div class="tier-num chamfer"><small>TIER</small><span>03</span></div>
+        <div class="tier-body">
+          <h2>Executive &amp; Commercial</h2>
+          <p>Executive 4–5 Bed Duplex + BQ &amp; Commercial Properties</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="payment-card chamfer">
+      <div class="payment-tag">Payment Options</div>
+      <div class="payment-options">100% Upfront · 70/30 Split · Quarterly Installments Available</div>
+    </div>
+  </main>
+
+  <div class="slogan-bar">WITH POWERS, YES YOU KAN</div>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span><strong>Phone:</strong> 0903 364 3351</span>
+      <span><strong>WhatsApp:</strong> 0904 404 7895</span>
+    </div>
+    <div class="footer-address">180 B. G. Bassey Avenue, Ewet Housing Estate, Uyo, Akwa Ibom State</div>
+  </footer>
+</body>
+</html>
