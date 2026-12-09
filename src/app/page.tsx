@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Script from "next/script";
 import {
   ArrowRight,
   Award,
@@ -24,6 +23,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { MobileMenu } from "@/components/MobileMenu";
 import { QuoteForm } from "@/components/QuoteForm";
 import {
@@ -87,38 +87,16 @@ export default function Home() {
 
   return (
     <>
-      <Script
-        id="kan-powers-structured-data"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
 
       <header className="sticky top-0 z-50 border-b border-[#D4A017]/25 bg-[#0B2545]/95 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-6xl items-center gap-6 px-4 sm:px-6">
-          <a
-            href="#top"
-            aria-label="Kan Powers Property Maintenance Agency home"
-            className="flex shrink-0 items-center gap-3"
-          >
-            <span className="kp-chamfer flex h-11 w-12 items-center justify-center bg-white p-1.5 shadow-sm">
-              <Image
-                src="/brand/kan-powers-ventures-icon-web.png"
-                alt=""
-                width={38}
-                height={30}
-                priority
-                className="h-7 w-auto object-contain"
-              />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-[var(--font-montserrat)] text-base font-extrabold tracking-tight text-white sm:text-lg">
-                KAN POWERS
-              </span>
-              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A017]">
-                Property Maintenance Agency
-              </span>
-            </span>
-          </a>
+          <BrandMark priority />
 
           <nav className="ml-auto hidden items-center gap-7 lg:flex" aria-label="Main navigation">
             <a href="#services" className="text-sm font-semibold text-white/90 transition hover:text-[#D4A017]">
@@ -210,7 +188,7 @@ export default function Home() {
               <div className="kp-chamfer-lg relative aspect-[4/4.5] min-h-[380px] w-full overflow-hidden border-2 border-[#D4A017] bg-[#071A33] shadow-2xl">
                 <Image
                   src="/images/kpms-electrical-maintenance-v3.jpg"
-                  alt="Kan Powers electrical technician in branded navy polo inspecting a distribution panel"
+                  alt="Representative scene: a technician testing a building distribution panel"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -461,7 +439,7 @@ export default function Home() {
                 <div className="kp-chamfer-lg relative aspect-[16/11] w-full overflow-hidden border-2 border-[#0B2545] bg-[#0B2545] shadow-xl">
                   <Image
                     src="/images/kpms-field-inspection-v3.jpg"
-                    alt="Kan Powers field engineer in branded safety vest inspecting a standby generator and HVAC units"
+                    alt="Representative scene: an engineer inspecting a standby generator and outdoor AC units"
                     fill
                     sizes="(max-width: 1024px) 100vw, 44vw"
                     className="object-cover"
@@ -569,7 +547,7 @@ export default function Home() {
                     </span>
                     <span>
                       <span className="block text-[11px] font-bold uppercase tracking-wider text-[#526275]">
-                        Call {phone.label}
+                        Call · {phone.label}
                       </span>
                       <strong className="text-sm font-bold text-[#0B2545]">{phone.display}</strong>
                     </span>
@@ -634,29 +612,7 @@ export default function Home() {
       <footer className="bg-[#071A33] pb-24 pt-14 text-white lg:pb-12">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.9fr_1fr]">
           <div>
-            <a
-              href="#top"
-              aria-label="Kan Powers Property Maintenance Agency home"
-              className="inline-flex items-center gap-3"
-            >
-              <span className="kp-chamfer flex h-11 w-12 items-center justify-center bg-white p-1.5">
-                <Image
-                  src="/brand/kan-powers-ventures-icon-web.png"
-                  alt=""
-                  width={38}
-                  height={30}
-                  className="h-7 w-auto object-contain"
-                />
-              </span>
-              <span>
-                <span className="block font-[var(--font-montserrat)] text-base font-extrabold text-white">
-                  KAN POWERS
-                </span>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A017]">
-                  Property Maintenance Agency
-                </span>
-              </span>
-            </a>
+            <BrandMark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
               A Subsidiary of {company.parentCompany} · {company.rcNumber}. {company.slogan}
             </p>
@@ -684,12 +640,19 @@ export default function Home() {
             <h2 className="mb-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#D4A017]">
               Contact
             </h2>
-            <a href={company.phones[0].href} className="text-slate-300 transition hover:text-white">
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-300 transition hover:text-white"
+            >
               WhatsApp: {company.phones[0].display}
             </a>
-            <a href={company.phones[1].href} className="text-slate-300 transition hover:text-white">
-              Phone: {company.phones[1].display}
-            </a>
+            {company.phones.map((phone) => (
+              <a key={phone.href} href={phone.href} className="text-slate-300 transition hover:text-white">
+                Call: {phone.display}
+              </a>
+            ))}
             <a href={`mailto:${company.email}`} className="text-slate-300 transition hover:text-white">
               {company.email}
             </a>

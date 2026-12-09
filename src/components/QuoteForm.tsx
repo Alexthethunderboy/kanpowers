@@ -2,9 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, CheckCircle2, ChevronDown, RotateCcw } from "lucide-react";
-import { serviceOptions } from "@/data/company";
+import { serviceOptions, whatsappMessageHref } from "@/data/company";
+import { appendRef, readCampaignRef } from "@/lib/campaign-ref";
 
-export function QuoteForm() {
+export function QuoteForm({ defaultService = "" }: { defaultService?: string }) {
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -26,7 +27,7 @@ export function QuoteForm() {
       String(data.get("message")),
     ];
 
-    const url = `https://wa.me/2349044047895?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = whatsappMessageHref(appendRef(lines.join("\n"), readCampaignRef()));
     setSubmittedUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
   }
@@ -103,7 +104,7 @@ export function QuoteForm() {
             <select
               name="service"
               required
-              defaultValue=""
+              defaultValue={defaultService}
               className="block min-h-12 w-full appearance-none rounded border border-[#CBD5E1] bg-white py-2.5 pl-3.5 pr-10 text-sm font-normal normal-case tracking-normal text-[#0B2545] focus:border-[#0B2545] focus:outline-2 focus:outline-[#D4A017]"
             >
               <option value="" disabled>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kan Powers — ad-2-generator 1x1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@500;600;700&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="../src/styles.css" />
+<script>
+  // ?print renders the A5 print master; default is the 4:5 social size.
+  if (location.search.includes("print")) document.documentElement.dataset.print = "1";
+</script>
+</head>
+<body>
+<div class="art ad f-1x1" id="art">
+
+<section class="hero">
+  <img class="bg" src="../../public/images/kpms-field-inspection-v3.jpg" alt="" style="object-position:35% 35%;transform:scale(1);transform-origin:35% 35%" />
+  <div class="shade"></div>
+  <div class="slash" style="right:120px;top:150px"></div>
+  <div class="topbar"><div class="lockup">
+  <div class="tile chamfer"><img src="../../public/brand/kan-powers-ventures-icon-web.png" alt="Kan Powers" /></div>
+  <div><div class="name">KAN POWERS</div><div class="sub">Property Maintenance Agency</div></div>
+</div></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Festive season</div>
+    <h1 class="headline">Full house. Grid off. <em>Gen ready?</em></h1>
+    <p class="lede">Book generator servicing before the holidays: oil, filters, fuel system and changeover checks.</p>
+    
+<div class="ad-cta">
+  <div class="go">Book generator service <span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div>
+  <div class="wa"><small>WhatsApp</small><b>0904 404 7895</b></div>
+</div>
+  </div>
+  <span class="img-note">Representative image</span>
+</section>
+</div>
+<script>
+  const art = document.getElementById("art");
+  if (document.documentElement.dataset.print) {
+    art.classList.replace("f-4x5", "f-a5");
+    const s = document.createElement("style");
+    s.textContent = "@page { size: 154mm 216mm; margin: 0 }";
+    document.head.append(s);
+  }
+</script>
+</body>
+</html>

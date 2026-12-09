@@ -7,9 +7,10 @@ export const company = {
   description:
     "Reliable, CAC-registered multi-trade technical maintenance, installation, and metal fabrication contractor serving commercial facilities, estates, and homes in Uyo and across Akwa Ibom State.",
   primaryPhone: "+234 904 404 7895",
+  whatsappNumber: "2349044047895",
   phones: [
-    { label: "WhatsApp", display: "+234 904 404 7895", href: "tel:+2349044047895" },
-    { label: "Phone", display: "+234 903 364 3351", href: "tel:+2349033643351" },
+    { label: "Line 1 · also on WhatsApp", display: "+234 904 404 7895", href: "tel:+2349044047895" },
+    { label: "Line 2", display: "+234 903 364 3351", href: "tel:+2349033643351" },
   ],
   email: "info@kanpowers.com",
   instagram: "KanPowersMaintenance",
@@ -203,9 +204,13 @@ export const industries = [
 
 export const serviceOptions = services.map((service) => service.title);
 
+export function whatsappMessageHref(message: string) {
+  return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export function whatsappHref(detailText?: string) {
   const detail = detailText ? ` about ${detailText}` : "";
-  return `https://wa.me/2349044047895?text=${encodeURIComponent(
+  return whatsappMessageHref(
     `Hello Kan Powers Property Maintenance Agency, I would like to make an enquiry${detail} and book my free initial property inspection.`
-  )}`;
+  );
 }

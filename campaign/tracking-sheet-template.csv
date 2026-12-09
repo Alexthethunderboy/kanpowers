@@ -1,0 +1,2 @@
+date,ref_code,channel,customer_first_name,area,service,inspection_booked,inspection_date,quote_sent,quote_value_ngn,won,contract_plan,notes
+2026-12-10,FLY-SVC,Print flyer,EXAMPLE ROW - delete,Ewet,Generator,yes,2026-12-11,yes,,no,,Example only

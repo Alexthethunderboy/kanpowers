@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
+import { CampaignRef } from "@/components/CampaignRef";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} ${openSans.variable}`}>
       <body className="bg-white text-[#0B2545] antialiased selection:bg-[#D4A017] selection:text-[#0B2545]">
         {children}
+        <CampaignRef />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
-# Kan Powers Maintenance Services
+# Kan Powers Property Maintenance Agency
 
-Public enquiry website for KPMS, a property maintenance and facility-support company serving clients across Nigeria.
+Public enquiry website for Kan Powers Property Maintenance Agency (a subsidiary of Kan Powers Ventures, RC 9633953), a multi-trade property maintenance contractor serving Uyo and Akwa Ibom State.
 
 ## Local development
 
@@ -15,7 +15,11 @@ The site requires no environment variables or third-party API keys. Quote-form d
 
 ## Editing content
 
-Shared company details, services, industries and reporting-preview data live in `src/data/company.ts`. Page structure is in `src/app/page.tsx`; the quote form is isolated in `src/components/QuoteForm.tsx`.
+Shared company details, services, plans and tiers live in `src/data/company.ts`. The home page is `src/app/page.tsx`; the ad landing page is `src/app/free-inspection/page.tsx`; the quote form is `src/components/QuoteForm.tsx`.
+
+## Campaign tracking
+
+Add `?ref=CODE` to any link (2–24 letters, digits or hyphens, e.g. `?ref=IG-GEN`). The code is kept for the visit and added as `Ref: CODE` to every WhatsApp enquiry, so each lead shows which ad, post or flyer produced it. The landing page also accepts `?service=gen|ac|solar|elec|fab|contract` to match the headline and preselect the service. The code list and campaign kit live in [`campaign/`](campaign/README.md).
 
 Do not add client logos, testimonials, registrations, certifications, response-time claims or project claims until KPMS supplies verifiable material.
 
@@ -26,7 +30,7 @@ npm run lint
 npm run build
 ```
 
-The site uses a system font stack, so production builds do not require Google Fonts network access.
+Fonts (Montserrat and Open Sans) load through `next/font/google`, which self-hosts them at build time, so the build machine needs network access to Google Fonts.
 
 ## Deployment
 

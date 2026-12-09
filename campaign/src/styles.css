@@ -1,0 +1,138 @@
+/* Kan Powers campaign template: one system for flyers (4:5 + A5 print) and ads (1:1, 9:16). */
+:root {
+  --navy: #0b2545;
+  --navy-deep: #071a33;
+  --navy-mid: #13315c;
+  --gold: #d4a017;
+  --gold-soft: #f3d27a;
+  --ink: #243447;
+  --muted: #526275;
+  --line: #dce3ec;
+  --head: "Montserrat", Arial, sans-serif;
+  --body: "Open Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--navy-deep); }
+body { font-family: var(--body); color: #fff; -webkit-font-smoothing: antialiased; }
+
+.art {
+  position: relative;
+  width: 1080px;
+  height: var(--h);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+}
+.f-4x5 { --h: 1350px; }
+.f-1x1 { --h: 1080px; }
+.f-9x16 { --h: 1920px; }
+/* A5 portrait + 3 mm bleed (154 × 216 mm). Designed at 1080 px wide, scaled to paper. */
+.f-a5 { --h: 1514px; zoom: 0.5389; }
+@page { margin: 0; }
+
+.chamfer { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+.chamfer-lg { clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px)); }
+.ico { display: inline-block; flex-shrink: 0; }
+.ico svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Brand lockup ---------- */
+.lockup { display: flex; align-items: center; gap: 16px; }
+.lockup .tile { width: 78px; height: 66px; background: #fff; display: grid; place-items: center; }
+.lockup .tile img { width: 54px; height: auto; display: block; }
+.lockup .name { font: 900 30px/1 var(--head); letter-spacing: 0.01em; }
+.lockup .sub { margin-top: 6px; font: 800 12.5px/1 var(--head); letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+
+/* ---------- Photo hero ---------- */
+.hero { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 56px 64px 44px; }
+.hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,26,51,0.88) 0%, rgba(7,26,51,0.25) 30%, rgba(11,37,69,0.72) 55%, var(--navy) 100%); }
+.hero > *:not(.bg):not(.shade) { position: relative; }
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.badge { background: var(--gold); color: var(--navy); padding: 16px 26px 14px; text-align: center; font: 900 15px/1.15 var(--head); letter-spacing: 0.14em; text-transform: uppercase; }
+.badge b { display: block; font-size: 30px; letter-spacing: 0.02em; }
+.hero-copy { margin-top: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: 14px; font: 800 17px/1 var(--head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.eyebrow::before { content: ""; width: 46px; height: 4px; background: var(--gold); }
+.headline { margin-top: 20px; font: 900 82px/0.98 var(--head); letter-spacing: -0.03em; text-wrap: balance; }
+.headline em { font-style: normal; color: var(--gold); }
+.lede { margin-top: 20px; max-width: 860px; font: 600 25px/1.4 var(--body); color: #dbe4ef; }
+.img-note { position: absolute !important; right: 18px; bottom: 12px; font: 600 11px/1 var(--body); color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+
+/* Gold slash: echoes the diagonal in the KP mark. */
+.slash { position: absolute !important; width: 30px; height: 210px; background: var(--gold); transform: skewX(-32deg); }
+
+/* ---------- Content blocks ---------- */
+.block { padding: 8px 64px 40px; flex: 0 0 auto; }
+
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.svc { background: var(--navy-mid); border-top: 5px solid var(--gold); padding: 22px 22px 22px; }
+.svc .ico { width: 46px; height: 46px; padding: 10px; background: var(--gold); color: var(--navy); }
+.svc h3 { margin-top: 16px; font: 800 21px/1.15 var(--head); }
+.svc p { margin-top: 8px; font: 500 15.5px/1.4 var(--body); color: #c9d5e3; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+.plan { background: var(--navy-mid); padding: 24px 24px 26px; border: 2px solid rgba(255,255,255,0.12); }
+.plan.best { background: #fff; color: var(--navy); border-color: var(--gold); }
+.plan .tag { display: inline-block; padding: 7px 12px 6px; font: 900 12.5px/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; background: rgba(212,160,23,0.18); color: var(--gold); }
+.plan.best .tag { background: var(--gold); color: var(--navy); }
+.plan h3 { margin-top: 16px; font: 900 40px/1 var(--head); letter-spacing: -0.02em; }
+.plan h3 small { display: block; margin-top: 6px; font: 700 16px/1.2 var(--head); letter-spacing: 0; color: var(--gold); }
+.plan.best h3 small { color: #7d5a00; }
+.plan ul { margin-top: 18px; list-style: none; display: grid; gap: 10px; }
+.plan li { display: flex; gap: 10px; font: 600 16px/1.35 var(--body); color: #dbe4ef; }
+.plan.best li { color: var(--ink); }
+.plan li .ico { flex: 0 0 18px; height: 18px; margin-top: 2px; color: var(--gold); }
+.plan.best li .ico { color: #9b7108; }
+
+.tiers { display: grid; gap: 12px; }
+.tier { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 26px; background: #fff; color: var(--navy); padding: 20px 28px 20px 0; border-left: 8px solid var(--gold); }
+.tier .num { text-align: center; font: 900 54px/1 var(--head); color: var(--navy); }
+.tier .num small { display: block; font: 800 12px/1 var(--head); letter-spacing: 0.2em; color: var(--muted); margin-bottom: 4px; }
+.tier h3 { font: 900 27px/1.1 var(--head); }
+.tier p { margin-top: 6px; font: 600 17px/1.35 var(--body); color: var(--muted); }
+.tier .ico { width: 54px; height: 54px; color: var(--gold); }
+.pay { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pay .label { font: 800 15px/1 var(--head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-right: 6px; }
+.chip { padding: 12px 18px 11px; border: 2px solid rgba(212,160,23,0.55); font: 800 17px/1 var(--head); }
+
+/* ---------- CTA bar ---------- */
+.cta { flex: 0 0 auto; display: flex; align-items: center; gap: 32px; background: var(--gold); color: var(--navy); padding: 30px 64px; }
+.cta .ask { flex: 1; }
+.cta .ask strong { display: block; font: 900 40px/1.05 var(--head); letter-spacing: -0.02em; }
+.cta .ask span { display: block; margin-top: 8px; font: 700 18px/1.3 var(--body); }
+.cta .nums { margin-top: 16px; display: flex; gap: 26px; flex-wrap: wrap; }
+.cta .num { display: flex; align-items: center; gap: 10px; font: 900 27px/1 var(--head); }
+.cta .num .ico { width: 26px; height: 26px; }
+.cta .num small { font: 800 12px/1 var(--head); letter-spacing: 0.16em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.qr { flex: 0 0 auto; background: #fff; padding: 12px 12px 10px; text-align: center; }
+.qr svg { display: block; width: 170px; height: 170px; }
+.qr span { display: block; margin-top: 6px; font: 900 13px/1.1 var(--head); letter-spacing: 0.12em; text-transform: uppercase; }
+.qr i { display: block; margin-top: 3px; font: 600 10px/1 var(--body); font-style: normal; color: var(--muted); }
+
+.foot { flex: 0 0 auto; display: flex; justify-content: space-between; gap: 20px; background: var(--navy-deep); padding: 18px 64px 20px; font: 600 15px/1.3 var(--body); color: #b6c3d3; }
+.foot b { color: var(--gold); font: 800 14px/1.3 var(--head); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+
+/* Print: keep text 8 mm (≈56 design px) clear of the trimmed edge. */
+.f-a5 .hero { padding-top: 76px; }
+.f-a5 .foot { padding-bottom: 42px; }
+
+/* ---------- Ads ---------- */
+.ad .hero { padding: 60px 64px 64px; }
+.ad .headline { font-size: 96px; }
+.ad .lede { font-size: 28px; }
+.ad-cta { margin-top: 34px; display: flex; align-items: stretch; gap: 0; }
+.ad-cta .go { background: var(--gold); color: var(--navy); padding: 24px 30px 22px; font: 900 27px/1 var(--head); display: flex; align-items: center; gap: 14px; }
+.ad-cta .go .ico { width: 30px; height: 30px; }
+.ad-cta .wa { background: #fff; color: var(--navy); padding: 16px 28px; display: flex; flex-direction: column; justify-content: center; }
+.ad-cta .wa small { font: 800 12.5px/1 var(--head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.ad-cta .wa b { margin-top: 6px; font: 900 28px/1 var(--head); }
+.ad .points { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.ad .points > span { display: inline-flex; align-items: center; gap: 8px; background: rgba(7,26,51,0.72); border: 1.5px solid rgba(212,160,23,0.6); padding: 11px 16px 10px; font: 800 18px/1 var(--head); }
+.ad .points .ico { width: 18px; height: 18px; color: var(--gold); }
+
+/* Stories / WhatsApp Status: keep content out of the top 250 px and bottom 340 px UI zones. */
+.f-9x16.ad .hero { padding: 250px 64px 340px; }
+.f-9x16.ad .headline { font-size: 108px; }
+.f-9x16.ad .hero-copy { margin-top: auto; margin-bottom: auto; padding-top: 360px; }
